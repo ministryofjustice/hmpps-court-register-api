@@ -6,16 +6,8 @@ plugins {
 
 configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
-  // Below all {} added to force commons-codec onto 1.23.0 which contains
-  // the CVE fix. Remove when possible.
-  all {
-    resolutionStrategy.eachDependency {
-      if (requested.group == "commons-codec" && requested.name == "commons-codec") {
-        useVersion("1.23.0")
-        because("SNYK-JAVA-COMMONSCODEC-22391319")
-      }
-    }
-  }
+  testImplementation { exclude(group = "io.jsonwebtoken") }
+  testRuntimeOnly { exclude(group = "io.jsonwebtoken") }
 }
 
 dependencies {
