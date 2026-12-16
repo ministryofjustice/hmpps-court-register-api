@@ -23,7 +23,6 @@ import uk.gov.justice.digital.hmpps.hmppscourtregisterapi.wiremock.PrisonApiExte
 import uk.gov.justice.digital.hmpps.hmppscourtregisterapi.wiremock.SDRSApiExtension
 import uk.gov.justice.hmpps.sqs.HmppsQueueService
 import uk.gov.justice.hmpps.sqs.countMessagesOnQueue
-import uk.gov.justice.hmpps.test.kotlin.auth.JwtAuthorisationHelper
 
 @ExtendWith(SDRSApiExtension::class, PrisonApiExtension::class, HmppsAuthApiExtension::class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -36,7 +35,7 @@ abstract class IntegrationTestBase {
   lateinit var webTestClient: WebTestClient
 
   @Autowired
-  protected lateinit var jwtAuthHelper: JwtAuthorisationHelper
+  protected lateinit var jwtAuthHelper: JwtAuthHelper
 
   @Autowired
   protected lateinit var hmppsQueueService: HmppsQueueService

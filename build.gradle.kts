@@ -6,16 +6,8 @@ plugins {
 
 configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
-  // Below all {} added to force commons-codec onto 1.23.0 which contains
-  // the CVE fix. Remove when possible.
-  all {
-    resolutionStrategy.eachDependency {
-      if (requested.group == "commons-codec" && requested.name == "commons-codec") {
-        useVersion("1.23.0")
-        because("SNYK-JAVA-COMMONSCODEC-22391319")
-      }
-    }
-  }
+  testImplementation { exclude(group = "io.jsonwebtoken") }
+  testRuntimeOnly { exclude(group = "io.jsonwebtoken") }
 }
 
 dependencies {
@@ -55,6 +47,12 @@ dependencies {
     exclude(group = "io.swagger.parser.v3", module = "swagger-parser-v2-converter")
   }
 }
+
+// Override Spring Boot managed versions to pick up CVE fixes
+// Remove when the Spring Boot BOM catches up
+extra["jackson-2-bom.version"] = "2.21.10"
+extra["jackson-bom.version"] = "3.1.10"
+extra["opentelemetry.version"] = "1.67.0"
 
 kotlin {
   jvmToolchain(25)
